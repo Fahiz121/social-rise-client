@@ -1,36 +1,92 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Social Rise — Client
 
-## Getting Started
+Live Site: **https://social-rise-client.vercel.app**
 
-First, run the development server:
+Social Rise is a social-development event platform where communities discover, create, and join events that make a difference.
+
+## Features
+
+- **Email/password and Google authentication** built with BetterAuth, including password strength validation, session toasts, and a profile menu.
+- **Protected event management** for creating, updating, and deleting events, with JWT-protected APIs and server-side ownership checks so users can only manage their own events.
+- **Public upcoming events and event details** with future-date validation, responsive cards, loading skeletons, and clear empty/error states.
+- **Join events and view joined events** — logged-in users can join an event once, and their joined events are displayed sorted by event date.
+- **Home experience** with banner, feature highlights, six soonest upcoming events fetched from MongoDB with `.limit(6)`, static community gallery, newsletter design, and a footer with the new X logo.
+- **Light and dark theme toggle**, consistent headings/buttons, non-blocking toast notifications (no browser alerts), and responsive layouts across all pages.
+
+## Tech Stack
+
+- Next.js 16 App Router, React 19, TypeScript (strict), Tailwind CSS v4
+- shadcn/ui (`base-nova` style via `@base-ui/react`) and lucide icons
+- BetterAuth + MongoDB adapter with JWT plugin
+- Express + MongoDB backend in `D:\projects\express-server\social-rise`
+
+## Local Development
+
+### Client
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Environment variables (`.env`):
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```env
+MONGODB_URI=mongodb://...
+NEXT_BACKEND_URL=http://localhost:8000
+NEXT_PUBLIC_BACKEND_URL=http://localhost:8000
+BETTER_AUTH_URL=http://localhost:3000
+BETTER_AUTH_SECRET=replace-with-a-long-random-secret
+NEXT_PUBLIC_APP_URL=http://localhost:3000
+# Optional: one social login provider (Google)
+GOOGLE_CLIENT_ID=
+GOOGLE_CLIENT_SECRET=
+```
 
-## Learn More
+### Server
 
-To learn more about Next.js, take a look at the following resources:
+```bash
+cd D:\projects\express-server\social-rise
+npm install
+node index.js
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Environment variables (`D:\projects\express-server\social-rise\.env`):
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+```env
+MONGODB_URI=mongodb://...
+CLIENT_URL=http://localhost:3000
+PORT=8000
+```
 
-## Deploy on Vercel
+## API Overview
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+| Method | Endpoint | Auth | Purpose |
+| --- | --- | --- | --- |
+| `POST` | `/create-event` | JWT | Create an event owned by the logged-in user |
+| `GET` | `/upcoming-events` | Public | List future events sorted by date |
+| `GET` | `/recent-upcoming-events` | Public | Six soonest upcoming events (`.limit(6)`) |
+| `GET` | `/upcoming-events/:id` | Public | Event details |
+| `GET` | `/my-events` | JWT | Events created by the logged-in user |
+| `PATCH` | `/upcoming-events/:id` | JWT + owner | Update an owned event |
+| `DELETE` | `/upcoming-events/:id` | JWT + owner | Delete an owned event and its joins |
+| `POST` | `/upcoming-events/:id/join` | JWT | Join an event using the logged-in user identity |
+| `GET` | `/joined-events` | JWT | Joined events sorted by event date |
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Deployment
+
+### Client (Vercel)
+
+1. Import this repository into Vercel.
+2. Set `MONGODB_URI`, `BETTER_AUTH_URL` (deployed site URL), `BETTER_AUTH_SECRET`, `NEXT_BACKEND_URL`, `NEXT_PUBLIC_BACKEND_URL`, `NEXT_PUBLIC_APP_URL`, and `GOOGLE_CLIENT_ID` / `GOOGLE_CLIENT_SECRET` if using Google login.
+3. Deploy — `npm run build` is the default build command.
+4. Update the Live Site link above with your final Vercel URL.
+
+### Server (Render)
+
+1. Create a Web Service from the Express server repository.
+2. Build command: `npm install`; start command: `node index.js`.
+3. Set `MONGODB_URI` and `CLIENT_URL` (your deployed Vercel URL).
+4. Point the client's `NEXT_BACKEND_URL` and `NEXT_PUBLIC_BACKEND_URL` to the Render service URL.
