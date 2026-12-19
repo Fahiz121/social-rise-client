@@ -21,7 +21,6 @@ const socialProviders =
 
 const trustedOrigins = [
   process.env.BETTER_AUTH_URL,
-  process.env.NEXT_PUBLIC_APP_URL,
   process.env.CLIENT_URL,
 ].filter((origin): origin is string => Boolean(origin));
 
