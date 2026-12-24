@@ -265,7 +265,7 @@ export default function CreateEventPage() {
     setMessage("");
 
     const backendUrl =
-      process.env.NEXT_PUBLIC_BACKEND_URL ?? "http://localhost:8000";
+      process.env.NEXT_BACKEND_URL ?? "http://localhost:8000";
 
     try {
       const token = await getTokenFromClient();
