@@ -28,7 +28,7 @@ import type {
 } from "@/lib/types";
 
 const BACKEND_URL =
-  process.env.NEXT_PUBLIC_BACKEND_URL ?? "http://localhost:8000";
+  process.env.NEXT_BACKEND_URL ?? "http://localhost:8000";
 
 const EVENT_TYPES = [
   "Cleanup",
