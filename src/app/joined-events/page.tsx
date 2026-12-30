@@ -20,7 +20,7 @@ import { useToast } from "@/components/ui/toast";
 import type { IEvent, IJoinedEvent } from "@/lib/types";
 
 const BACKEND_URL =
-  process.env.NEXT_BACKEND_URL ?? "http://localhost:8000";
+  process.env.NEXT_PUBLIC_BACKEND_URL ?? "http://localhost:8000";
 
 const CATEGORY_STYLES: Record<string, string> = {
   Cleanup: "bg-emerald-100 text-emerald-800",
