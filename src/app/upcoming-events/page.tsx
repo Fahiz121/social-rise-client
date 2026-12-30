@@ -162,7 +162,7 @@ async function UpcomingEventsList() {
   let errorMessage = "";
 
   try {
-    const res = await fetch(`${process.env.NEXT_BACKEND_URL}/upcoming-events`, {
+    const res = await fetch(`${process.env.NEXT_PUBLIC_BACKEND_URL}/upcoming-events`, {
       cache: "no-store",
     });
 
