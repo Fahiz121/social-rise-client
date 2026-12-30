@@ -14,7 +14,7 @@ import {
   Sprout,
   User,
 } from "lucide-react";
-import { authClient } from "@/lib/auth-client";
+import { authClient, signIn } from "@/lib/auth-client";
 import { useToast } from "@/components/ui/toast";
 
 const inputClassName =
@@ -161,7 +161,7 @@ export default function SignupPage() {
     setIsGoogleLoading(true);
 
     try {
-      const { error } = await authClient.signIn.social({
+      const { error } = await signIn.social({
         provider: "google",
         callbackURL: "/",
       });

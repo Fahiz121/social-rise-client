@@ -264,8 +264,16 @@ export default function CreateEventPage() {
     setStatus("submitting");
     setMessage("");
 
-    const backendUrl =
-      process.env.NEXT_BACKEND_URL ?? "http://localhost:8000";
+    const backendUrl = process.env.NEXT_PUBLIC_BACKEND_URL?.trim();
+
+    if (!backendUrl) {
+      const errorMessage =
+        "Backend URL is not configured. Please contact the administrator.";
+      setStatus("error");
+      setMessage(errorMessage);
+      toast.error("Configuration error", errorMessage);
+      return;
+    }
 
     try {
       const token = await getTokenFromClient();
