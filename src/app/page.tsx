@@ -233,7 +233,7 @@ async function RecentUpcomingEvents() {
 
   try {
     const res = await fetch(
-      `${process.env.NEXT_BACKEND_URL ?? "http://localhost:8000"}/recent-upcoming-events`,
+      `${process.env.NEXT_PUBLIC_BACKEND_URL ?? "http://localhost:8000"}/recent-upcoming-events`,
       { cache: "no-store" },
     );
 
